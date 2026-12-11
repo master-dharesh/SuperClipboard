@@ -1,0 +1,70 @@
+# -*- coding: UTF-8 -*-
+"""SCons build script to package the Super Clipboard NVDA add-on."""
+
+import os
+import re
+import zipfile
+
+ADDON_DIRS = (
+    "appModules",
+    "brailleDisplayDrivers",
+    "doc",
+    "globalPlugins",
+    "locale",
+    "synthDrivers",
+    "visionEnhancementProviders",
+)
+IGNORED_EXTS = (".pyc", ".pyo")
+IGNORED_DIRS = ("__pycache__",)
+
+
+def read_manifest(path="manifest.ini"):
+    """Reads name and version from manifest.ini."""
+    info = {}
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"^\s*(name|version)\s*=\s*(.+?)\s*$", line)
+            if m:
+                key, val = m.group(1), m.group(2).strip().strip('"').strip("'")
+                info[key] = val
+    if "name" not in info or "version" not in info:
+        raise ValueError("manifest.ini must define name and version")
+    return info["name"], info["version"]
+
+
+def collect_addon_files():
+    """Collects all add-on payload files relative to the repository root."""
+    files = ["manifest.ini"]
+    for folder in ADDON_DIRS:
+        if not os.path.isdir(folder):
+            continue
+        for root, dirs, filenames in os.walk(folder):
+            dirs[:] = sorted(d for d in dirs if d not in IGNORED_DIRS)
+            for name in sorted(filenames):
+                if os.path.splitext(name)[1].lower() in IGNORED_EXTS:
+                    continue
+                files.append(os.path.join(root, name))
+    return files
+
+
+def build_addon(target, source, env):
+    """Creates the .nvda-addon ZIP archive from the collected source files."""
+    out_path = str(target[0])
+    with zipfile.ZipFile(out_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for src in source:
+            src_path = str(src)
+            arcname = os.path.relpath(src_path, ".").replace("\\", "/")
+            zf.write(src_path, arcname)
+
+
+env = DefaultEnvironment(tools=[])
+addon_name, addon_version = read_manifest()
+addon_package = "%s-%s.nvda-addon" % (addon_name, addon_version)
+sources = [env.File(p) for p in collect_addon_files()]
+
+pkg_target = env.Command(
+    target=addon_package,
+    source=sources,
+    action=Action(build_addon, "Creating NVDA add-on package $TARGET"),
+)
+env.Default(pkg_target)

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Super Clipboard</title>
+</head>
+<body>
+<h1>Super Clipboard</h1>
+<p>Super Clipboard keeps the last 100 things you copied, so that you can find them, paste them again and join them, and it tells you Copied, Cut, Pasted or Appended.</p>
+<p>Developer: dharesh</p>
+
+<h2>Keys</h2>
+<p>NVDA plus Shift plus H: opens the clipboard history.</p>
+<p>NVDA plus Shift plus G: opens the Gemini AI chatbot window.</p>
+<p>NVDA plus A: copies the selected text and adds it on a new line to the last entry, so that it stays one entry.</p>
+<p>NVDA plus Shift plus A: copies the selected text and adds it after a space to the last entry, for example to join a first name and a surname.</p>
+<p>NVDA plus Control plus Shift plus A: turns append mode on or off; while it is on, every Control plus C is added to the last entry, until you turn it off.</p>
+<p>NVDA plus Shift plus P: pauses the clipboard history, so that copies are not saved, for example while you copy passwords; copying itself works as always; press it again to save copies again. The pause stays also after NVDA or the computer restarts, and NVDA then says Clipboard history is paused.</p>
+<p>On a laptop keyboard layout, NVDA plus A is NVDA's say all, so use J instead of A there: NVDA plus J, and NVDA plus Shift plus J.</p>
+<p>In the settings you can swap the two append keys, so that NVDA plus A adds after a space and NVDA plus Shift plus A on a new line.</p>
+<p>NVDA plus C still reads the clipboard, as always.</p>
+
+<h2>The clipboard history</h2>
+<p>From top to bottom, with Tab: Show (Clipboard history or Favorites), Search, the list of entries, Full text, and the buttons.</p>
+<p>Type a word in Search: the list gets shorter at once, and NVDA says how many results there are.</p>
+<p>Down arrow or Enter in Search goes to the list.</p>
+<p>In the list NVDA says the place of each entry, for example 3 of 12.</p>
+<p>Enter on an entry pastes it into the program you came from; the window closes by itself.</p>
+<p>Full text shows the whole entry, to read a long entry line by line; the list shows only its beginning. Select a part there and press Control plus C to copy only that part.</p>
+<p>Escape closes the window.</p>
+
+<h2>Favorites</h2>
+<p>Control plus Tab goes to the favorites, and Control plus Tab again comes back to the clipboard history.</p>
+<p>You can also go there with Show at the top: Shift plus Tab from Search, then Down arrow.</p>
+<p>Favorites are never deleted by the limit of 100 entries.</p>
+
+<h2>The menu of an entry</h2>
+<p>The Applications key, or Shift plus F10, on an entry opens its menu.</p>
+<p>Paste: pastes the entry into the program you came from, the same as Enter.</p>
+<p>Copy: puts the entry on the clipboard without pasting it, the same as Control plus C; the window stays open.</p>
+<p>Append on a new line: adds the entry on a new line to the last entry.</p>
+<p>Append after a space: adds the entry after a space to the last entry.</p>
+<p>Add to favorites: keeps the entry in the favorites; in the favorites this is Remove from favorites.</p>
+<p>Edit: changes the text of the entry, the same as F2.</p>
+<p>Delete: deletes the entry, the same as the Delete key.</p>
+<p>Save as a text file: saves the entry as a text file in Documents, Super Clipboard.</p>
+<p>Ask Gemini, Summarize, Explain, Translate to English, and Fix grammar: sends the chosen entry to the Gemini AI chatbot.</p>
+<p>Open link: opens the web address of the entry in the browser; it is there only when the entry has a web address.</p>
+
+<h2>The buttons</h2>
+<p>Paste, Copy, Append, Add to favorites, Edit, Delete, More actions, and Ask Gemini do the same as the menu.</p>
+<p>New favorite lets you type a favorite yourself; Clear clipboard history deletes all entries after asking and keeps the favorites; Close closes the window.</p>
+
+<h2>Gemini AI chatbot</h2>
+<p>Press NVDA plus Shift plus G to open Gemini Chat at any time, or choose Ask Gemini on an entry in the clipboard history.</p>
+<p>Before using Gemini, open NVDA menu, Preferences, Settings, Super Clipboard and enter your Gemini API key. You can also choose a Gemini model and optional system instructions.</p>
+<p>In Gemini Chat: Clipboard context shows any attached clipboard text (use Attach clipboard to attach or clear the current clipboard); Conversation shows the chat history for reading line by line; Message lets you type your prompt (Enter sends, Shift plus Enter adds a new line).</p>
+<p>Use Copy last reply to put Gemini's answer on the clipboard, Paste last reply to paste it directly into the program you came from, Clear chat to start over, or Escape to close the window.</p>
+
+<h2>What you hear</h2>
+<p>Copied, or Cut, each time something is copied, also from a right-click menu.</p>
+<p>Nothing copied, when you pressed Control plus C or Control plus X and nothing was copied.</p>
+<p>Pasted, when you press Control plus V.</p>
+<p>Appended, when something was added to the last entry.</p>
+<p>In browse mode, for example on a web page, NVDA itself says Copied to clipboard and the text, or No selection, as always; Super Clipboard keeps the copy in the history and does not say it a second time.</p>
+<p>Microsoft Word says Copy, Cut and Paste itself, so in Word Super Clipboard does not say them again; Appended and Nothing copied are still said there.</p>
+
+<h2>Settings</h2>
+<p>Settings are in NVDA menu, Preferences, Settings, Super Clipboard.</p>
+<p>Number of entries: from 10 to 500; 100 at the start.</p>
+<p>Tell me: say it, only a short tone, or nothing.</p>
+<p>Also say the first words of what was copied: off at the start.</p>
+<p>Say Pasted, and say Nothing copied: each can be switched off on its own.</p>
+<p>Append mode adds each copy on a new line or after a space.</p>
+<p>Swap the append keys: off at the start; when it is on, NVDA plus A adds after a space and NVDA plus Shift plus A adds on a new line, on a laptop layout NVDA plus J and NVDA plus Shift plus J; Input gestures then shows each key at its new command.</p>
+<p>Save the paths of copied files and folders: off at the start.</p>
+<p>Save the paths of cut files and folders: off at the start; once a cut file has been pasted somewhere else, its entry says no longer there.</p>
+<p>Do not delete clipboard history on restart: on at the start; when it is off, the clipboard history is deleted at every restart of NVDA or the computer; favorites are never deleted.</p>
+<p>Delete entries older than a number of days: 0 means never.</p>
+<p>Do not save copies from these programs: for example keepass, 1password.</p>
+<p>Write a log file: on at the start; the Open the log folder button shows it.</p>
+<p>Gemini API key, Gemini model, and Gemini system instructions: configure the integrated Gemini AI chatbot (your API key is never written to the log file).</p>
+
+<h2>Input gestures</h2>
+<p>To change the keys, open NVDA menu, Preferences, Input gestures, Super Clipboard.</p>
+<p>There are also commands without a default key that open Favorites, report the clipboard history status, or open Gemini Chat with the current clipboard attached.</p>
+
+<h2>Privacy</h2>
+<p>The clipboard history is saved in a protected file that only your Windows user can read.</p>
+<p>Copies from password managers that mark their copies as private, copies from password fields, and copies from the programs in the ignore list are never saved.</p>
+<p>The log file, Documents, Super Clipboard, Super Clipboard log.txt, never contains the copied text.</p>
+
+<h2>Good to know</h2>
+<p>For files only the path is saved, never the file itself, so a big file takes no space.</p>
+<p>Files pasted from the clipboard history are always copied, never moved.</p>
+<p>Pictures are not kept in this version; only their size is noted.</p>
+<p>Texts longer than about one million characters are not kept.</p>
+<p>Windows' own clipboard history, Windows plus V, and NVDA's own messages keep working as always.</p>
+</body>
+</html>
